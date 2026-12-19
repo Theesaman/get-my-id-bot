@@ -423,8 +423,9 @@ async def on_inline(query: InlineQuery, bot: Bot) -> None:
 
 async def main() -> None:
     if not BOT_TOKEN:
-        raise SystemExit("BOT_TOKEN topilmadi: .env faylga BOT_TOKEN=... yozing")
+        raise SystemExit("BOT_TOKEN topilmadi: .env faylga yoki hosting paneliga BOT_TOKEN=... yozing")
     db.connect(DB_PATH)
+    logging.info("Baza: %s", DB_PATH)
     moved = db.import_legacy_langs(Path("users.json"))
     if moved:
         logging.info("users.json dan %s ta foydalanuvchi bazaga ko'chirildi", moved)

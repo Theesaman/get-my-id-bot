@@ -39,6 +39,18 @@ Telegram ID'larini topib beruvchi bot (Python, aiogram 3).
 
 Adminlarga majburiy obuna so'ralmaydi. Ma'lumotlar `bot.db` (SQLite) faylida saqlanadi; eski `users.json` birinchi ishga tushishda avtomatik ko'chiriladi.
 
+## Hostingga joylash (FadeHost, bepul)
+
+1. fadehost.com'da ro'yxatdan o'ting, panelda **Apps → Host something → Telegram bot** ni tanlang.
+2. Manba sifatida shu GitHub reponi ulang (har bir push botni o'zi qayta ishga tushiradi).
+3. **Environment variables** ga yozing:
+   - `BOT_TOKEN` (yoki `TELEGRAM_BOT_TOKEN`) — BotFather tokeni
+   - `ADMINS` — admin ID'lari
+   - `CHANNELS` — majburiy kanal (ixtiyoriy)
+4. Ishga tushirish buyrug'i so'ralsa: `python bot.py`.
+
+Baza hostingda avtomatik `/data/bot.db` ga yoziladi, shuning uchun qayta deploy qilinganda foydalanuvchilar o'chmaydi. Bitta token bilan bot faqat bitta joyda ishlashi mumkin: hostingda ishga tushirishdan oldin kompyuterdagi botni to'xtating.
+
 ## Ishga tushirish
 
 1. @BotFather'da bot yarating va tokenni oling.
