@@ -51,6 +51,14 @@ Adminlarga majburiy obuna so'ralmaydi. Ma'lumotlar `bot.db` (SQLite) faylida saq
 
 Baza hostingda avtomatik `/data/bot.db` ga yoziladi, shuning uchun qayta deploy qilinganda foydalanuvchilar o'chmaydi. Bitta token bilan bot faqat bitta joyda ishlashi mumkin: hostingda ishga tushirishdan oldin kompyuterdagi botni to'xtating.
 
+## Render'ga joylash (bepul) + cron-job.org
+
+1. Render: **New → Blueprint** → shu repo (`render.yaml` o'zi o'qiladi). `BOT_TOKEN`, `ADMINS`, `CHANNELS` ni kiriting.
+2. Deploydan keyin manzilni oling: `https://<nom>.onrender.com/health` — `ok` deb javob berishi kerak.
+3. cron-job.org: shu manzilga **har 5 daqiqada** murojaat qiladigan job yarating. Render bepul serveri 15 daqiqa murojaat bo'lmasa uxlaydi; cron uni uyg'oq ushlaydi.
+
+⚠️ Render bepul tarifida disk saqlanmaydi: har deploy/qayta ishga tushishda `bot.db` (statistika, foydalanuvchilar, paneldan qo'shilgan kanallar) tozalanadi. Majburiy kanal `CHANNELS` dan qayta o'qiladi.
+
 ## Ishga tushirish
 
 1. @BotFather'da bot yarating va tokenni oling.

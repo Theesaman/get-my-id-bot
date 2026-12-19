@@ -37,6 +37,7 @@ from aiogram.types import (
 
 import admin
 import db
+from web import start_web_server
 from config import ADMINS, BOT_TOKEN, DB_PATH, is_admin
 from subscription import PENDING, SubscriptionMiddleware, load_channels, missing_channels, sub_keyboard
 from texts import DEFAULT_LANG, LANG_NAMES, TEXTS, t
@@ -424,6 +425,7 @@ async def on_inline(query: InlineQuery, bot: Bot) -> None:
 async def main() -> None:
     if not BOT_TOKEN:
         raise SystemExit("BOT_TOKEN topilmadi: .env faylga yoki hosting paneliga BOT_TOKEN=... yozing")
+    await start_web_server()  # faqat PORT bo'lsa (Render); birinchi bo'lib, health check tez o'tishi uchun
     db.connect(DB_PATH)
     logging.info("Baza: %s", DB_PATH)
     moved = db.import_legacy_langs(Path("users.json"))

@@ -1,0 +1,17 @@
+# Render Blueprint: Dashboard -> New -> Blueprint -> shu repo
+services:
+  - type: web
+    name: get-my-id-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: BOT_TOKEN      # BotFather tokeni (Render panelida kiritiladi)
+        sync: false
+      - key: ADMINS         # admin ID'lari, vergul bilan
+        sync: false
+      - key: CHANNELS       # majburiy kanal, masalan https://t.me/kanal
+        sync: false
