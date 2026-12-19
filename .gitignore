@@ -1,0 +1,15 @@
+# Maxfiy: bot tokeni
+.env
+
+# Foydalanuvchi ma'lumotlari
+users.json
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Baza
+bot.db
+bot.db-*
